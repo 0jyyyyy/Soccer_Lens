@@ -31,7 +31,7 @@ def get_team_stats(df, team_name):
   
   # 4. 수비 및 경고의 상관관계
   allow_shots_target = home['AST'].sum() + away['HST'].sum() # 홈일때 어웨이팀의 유효슈팅 허용을, 어웨이일때 홈팀의 유효슈팅 허용
-  conceded_goals = home['FTAG'].sum() + away['FTAG'].sum() # 홈일때 어웨이팀의 실점, 어웨이일때 홈팀의 실점
+  conceded_goals = home['FTAG'].sum() + away['FTHG'].sum() # 홈일때 어웨이팀의 실점, 어웨이일때 홈팀의 실점
   total_fouls = home['HF'].sum() + away['AF'].sum() # 파울
   total_yellows = home['HY'].sum() + away['AY'].sum() # 경고
   total_reds = home['HR'].sum() + away['AR'].sum() # 퇴장
