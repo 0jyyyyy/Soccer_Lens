@@ -39,7 +39,7 @@
 
 - 실점 35골은 파리 생제르맹(29골) 다음으로 적었습니다.
 - 공격 효율(슈팅 대비 득점), 득점 시간대, 수비 지표, 경고 점수를 비교했습니다.
-- [분석 노트북](./Tactics_lab/Ligue_1/Lens_Project/Data_Analysis/Ligue_1_lens_dashboard.ipynb) · [전처리 코드](./Tactics_lab/Ligue_1/Lens_Project/Data_Analysis/Ligue_1_lens_data.py) · [상세 정리(Notion)](https://www.notion.so/1-2e75e4cc37e381efb628e1e86e62da31)
+- [분석 노트북](./Tactics_lab/Ligue_1/Lens_Project/Data_Analysis/Ligue_1_lens_dashboard.ipynb) · [전처리 코드](./Tactics_lab/Ligue_1/Lens_Project/Data_Analysis/Ligue_1_lens_data.py) · 블로그 [#1 효율 축구](https://omni-soccer.tistory.com/16) · [#2 리그 내 위치](https://omni-soccer.tistory.com/19)
 
 ## 3. 선수 시장가치 분석
 
