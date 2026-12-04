@@ -1,64 +1,94 @@
 # ⚽ Soccer Lens
 
-**데이터라는 렌즈(Lens)로 축구의 이면을 분석합니다.** `Soccer Lens`는 팀의 성적, 선수의 가치, 전술적 특징을 데이터 추출과 시각화를 통해 객체적으로 바라보는 프로젝트입니다.
+**데이터라는 렌즈(Lens)로 축구의 이면을 분석합니다.**
+질문을 정하고, 데이터를 수집·가공·시각화해 축구적으로 해석하는 프로젝트입니다.
 
-## 🔍 무엇을 분석하나요?
+📝 블로그: [omni-soccer.tistory.com](https://omni-soccer.tistory.com/)
 
-* **팀(Team):** 잘나가는 팀의 이유와 부진한 팀의 원인 분석
-* **선수(Player):** 팀의 에이스나 다크호스 선수의 데이터 기반 평가
-* **전술(Tactics):** 세트피스 및 특정 팀의 전술적 특징 포착
+![대한민국 vs 포르투갈 결승골 시퀀스](./Tactics_lab/World_cup/2022/kor_goal_sequence.gif)
+
+## 📌 프로젝트
+
+| 프로젝트 | 질문 | 데이터 |
+|---|---|---|
+| [2022 카타르 월드컵 리와인드](#1-2022-카타르-월드컵-리와인드) | 대한민국의 90분은 어디서 갈렸나 | StatsBomb Open Data |
+| [RC 랑스 25/26 분석](#2-rc-랑스-202526-시즌-분석) | 랑스의 성적 비결은 무엇인가 | football-data.co.uk |
+| [선수 시장가치 분석](#3-선수-시장가치-분석) | 몸값 상위 선수는 어디에 몰려 있나 | Transfermarkt |
+| [영상 분석](#4-영상-분석-실험-단계) | 영상에서 선수 위치를 읽을 수 있나 | 경기 영상 |
+
+## 1. 2022 카타르 월드컵 리와인드
+
+대한민국의 조별리그 경기를 이벤트 데이터로 다시 분석합니다.
+
+| 경기 | 결과 | 노트북 | 블로그 |
+|---|---|---|---|
+| vs 우루과이 | 0-0 | [korea_uruguay.ipynb](./Tactics_lab/World_cup/2022/korea_uruguay.ipynb) | [글 보기](https://omni-soccer.tistory.com/24) |
+| vs 가나 | 2-3 | [korea_ghana.ipynb](./Tactics_lab/World_cup/2022/korea_ghana.ipynb) | [글 보기](https://omni-soccer.tistory.com/28) |
+| vs 포르투갈 | 2-1 | [korea_portugal.ipynb](./Tactics_lab/World_cup/2022/korea_portugal.ipynb) | [글 보기](https://omni-soccer.tistory.com/33) |
+
+**포르투갈전 후반:** 대한민국은 점유율 30%였지만 슈팅 7개, xG 0.68을 기록했습니다(포르투갈 슈팅 3개, xG 0.10).
+다만 xG 0.68 중 0.42는 결승골 한 장면에서 나왔습니다.
+
+| 포르투갈 선제골 | 대한민국 동점골 |
+|---|---|
+| ![포르투갈 선제골](./Tactics_lab/World_cup/2022/A_portugal_goal.png) | ![대한민국 동점골](./Tactics_lab/World_cup/2022/B_korea_goal.png) |
+
+## 2. RC 랑스 2025/26 시즌 분석
+
+리그앙 2025/26 시즌을 **2위**(승점 70, 66득점 35실점)로 마친 RC 랑스를 리그 18개 팀과 비교했습니다.
+
+- 실점 35골은 파리 생제르맹(29골) 다음으로 적었습니다.
+- 공격 효율(슈팅 대비 득점), 득점 시간대, 수비 지표, 경고 점수를 비교했습니다.
+- [분석 노트북](./Tactics_lab/Ligue_1/Lens_Project/Data_Analysis/Ligue_1_lens_dashboard.ipynb) · [전처리 코드](./Tactics_lab/Ligue_1/Lens_Project/Data_Analysis/Ligue_1_lens_data.py) · [상세 정리(Notion)](https://www.notion.so/1-2e75e4cc37e381efb628e1e86e62da31)
+
+## 3. 선수 시장가치 분석
+
+Transfermarkt의 시장가치 상위 선수 데이터를 수집해 분포를 살펴봤습니다(2026년 초 수집).
+
+- [수집 코드](<./Transfermarkt-Value-Analysis(TVA)/World/world_tva_data.py>) · [분석 노트북](<./Transfermarkt-Value-Analysis(TVA)/World/world_tva_dashboard.ipynb>)
+
+### 몸값 상위 50명
+![몸값 상위 50명](./world_top_50.png)
+
+### 상위 50명의 국적 비중
+![상위 50명 국적 비중](./top_50_nations.png)
+
+### 상위 8명의 나이와 몸값
+![상위 8명의 나이와 몸값](./aging_curve_top8.png)
+
+> 표본이 8명이므로 일반적인 에이징 커브로 해석하기에는 한계가 있습니다.
+
+## 4. 영상 분석 (실험 단계)
+
+YOLOv8과 OpenCV로 경기 영상에서 선수를 탐지·추적하고, 유니폼 색상으로 팀을 구분해 공격·압박·수비 장면을 표시합니다.
+
+- [코드 보기](./Tactics_lab/Ligue_1/Lens_Project/Video_Analysis)
+- 한계: 거리는 화면 픽셀 기준이며 실제 경기장 좌표로 변환하지 않았습니다.
+- 원본 영상은 저장소에 포함하지 않습니다.
 
 ## 🛠 사용 기술
 
-* **Data:** `Pandas` (데이터 추출 및 정제)
-* **Visualization:** `Matplotlib`, `Seaborn` (데이터 시각화)
-* **Image Processing:** `OpenCV` (이미지 및 전술 분석 보조)
-
-# 📈 분석 사례
-
-## 사례_1
-
-### [Ligue 1] RC 랑스(Lens)의 득점 효율 분석
-
-현재 리그앙 1위를 기록 중인 **RC 랑스**의 성적 비결을 득점 효율성 데이터를 통해 분석했습니다.
-
-* 단순 슈팅 횟수가 아닌, 기회 대비 실제 득점으로 이어지는 '결정력' 지표 확인
-* 타 상위권 팀과 하위권팀과의 효율성 비교 시각화
-* 상세정보 - https://www.notion.so/1-2e75e4cc37e381efb628e1e86e62da31
-
----
-## 사례_2
-
-### [Market Value] 전 세계 선수 가치 분석 (Top 50)
-
-전 세계 축구 선수 중 시장 가치가 가장 높은 50명을 대상으로 가치 분포와 연령대별 트렌드를 분석했습니다.
-
-#### 1. 몸값 상위 선수 및 클럽 분포 (Top 50)
-* 가장 높은 가치를 지닌 선수들과 그들이 소속된 클럽을 분석하여,<br>
-  현재 이적 시장의 핵심 자산이 어디에 집중되어 있는지 시각화했습니다.
-![Most Valuable Player Top 50](./world_top_50.png)
-
-#### 2. Top 50 주요 국적 비중
-* Top 50 선수들의 국적 데이터를 분석하여,<br>
-  전 세계 축구 인재의 주요 공급처와 국가별 강세를 파악했습니다. 도넛 차트를 통해 시각적 직관성을 높였습니다.
-![Top 50 주요 국적](./top_50_nations.png)
-
-#### 3. 나이 대비 몸값 상관관계 (Aging Curve)
-* 상위 8인의 데이터를 바탕으로 나이와 몸값의 상관관계를 분석했습니다.<br>
-  텍스트 겹침을 최소화하여 각 선수의 데이터 포인트를 명확히 식별할 수 있도록 구성했습니다.
-* 그래프의 빨간 실선은 연령 증가에 따른 몸값의 전반적인 하향 추세를 나타내며,<br>
-  주변의 연분홍색 영역은 해당 연령대 선수들의 몸값 편차에 따른 오차 범위를 의미합니다.
-![Top 8 에이징 커브](./aging_curve_top8.png)
-
----
+- **데이터:** Python, pandas, NumPy, requests, BeautifulSoup
+- **시각화:** Matplotlib, Seaborn, mplsoccer
+- **영상:** OpenCV, Ultralytics YOLOv8
+- **환경:** Jupyter Notebook (VS Code)
 
 ## 🚀 실행 방법
 
 ```bash
-# 레포지토리 클론
-git clone https://github.com/사용자이름/soccer_lens.git
-
-# 관련 라이브러리 설치
-pip install pandas matplotlib seaborn opencv-python
-
+git clone https://github.com/0jyyyyy/Soccer_Lens.git
+cd Soccer_Lens
+python -m venv venv
+venv\Scripts\activate        # macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
 ```
+
+- 노트북은 VS Code에서 위 가상환경을 커널로 선택해 실행합니다.
+- 차트의 한글 표시에는 맑은 고딕 또는 나눔고딕 글꼴이 필요합니다.
+- 영상 분석 코드는 사용자 폴더의 `Videos/LENS_video/STADE REN`에 영상이 있어야 합니다.
+
+## 📚 데이터 출처
+
+- [StatsBomb Open Data](https://github.com/statsbomb/open-data)
+- [football-data.co.uk](https://www.football-data.co.uk/)
+- [Transfermarkt](https://www.transfermarkt.com/)
