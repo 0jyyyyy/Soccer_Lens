@@ -2,13 +2,19 @@ import cv2
 import numpy as np
 import os
 from ultralytics import YOLO
+from pathlib import Path
+
+# 사용자 폴더 기준이라 계정 이름을 코드에 적지 않아도 됨
+VIDEO_DIR = Path.home() / "Videos" / "LENS_video" / "STADE REN"
+OUTPUT_DIR = VIDEO_DIR / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 1. 모델 로드 (공 인식을 위해 yolov8s.pt)
 model = YOLO('yolov8s.pt')
 
 # 2. 영상 설정
-video_path = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\first\attack\team_attack_1.mp4' # 공격 전개 영상
-output_path = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\output\team_attack_1.mp4'
+video_path = str(VIDEO_DIR / "first/attack/team_attack_1.mp4") # 공격 전개 영상
+output_path = str(OUTPUT_DIR / "team_attack_1.mp4")
 
 output_folder = os.path.dirname(output_path)
 if not os.path.exists(output_folder):

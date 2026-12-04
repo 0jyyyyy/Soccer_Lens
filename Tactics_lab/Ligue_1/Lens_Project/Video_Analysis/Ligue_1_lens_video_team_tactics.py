@@ -1,16 +1,22 @@
 import cv2
 from ultralytics import YOLO
+from pathlib import Path
+
+# 사용자 폴더 기준이라 계정 이름을 코드에 적지 않아도 됨
+VIDEO_DIR = Path.home() / "Videos" / "LENS_video" / "STADE REN"
+OUTPUT_DIR = VIDEO_DIR / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 1. 모델 로드
 model = YOLO('yolov8n.pt')
 
 # 2. 영상 경로 설정 (테스트할 4개 영상 중 하나씩 입력하세요)
-video_path = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\first\press\team_attack_1.mp4'  # 예: 전반 팀 공격패턴
-video_path_2 = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\first\press\team_press & defense_gap.mp4'  # 예: 전반 전방압박 & 수비간격
-video_path_3 = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\second\defense\defense_gap_3.mp4'  # 예: 후반 수비간격
-output_path = 'team_attack_1.mp4'
-output_path_2 = 'team_press & defense_gap.mp4'
-output_path_3 = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\output\defense_gap_3.mp4'
+video_path = str(VIDEO_DIR / "first/press/team_attack_1.mp4")
+video_path_2 = str(VIDEO_DIR / "first/press/team_press & defense_gap.mp4")
+video_path_3 = str(VIDEO_DIR / "second/defense/defense_gap_3.mp4")
+output_path = str(OUTPUT_DIR / "team_attack_1.mp4")
+output_path_2 = str(OUTPUT_DIR / "team_press & defense_gap.mp4")
+output_path_3 = str(OUTPUT_DIR / "defense_gap_3.mp4")
 
 cap = cv2.VideoCapture(video_path_3)
 width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))

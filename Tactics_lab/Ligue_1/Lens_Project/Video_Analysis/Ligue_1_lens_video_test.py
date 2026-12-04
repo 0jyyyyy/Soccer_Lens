@@ -1,12 +1,19 @@
 import cv2
 from ultralytics import YOLO
+from pathlib import Path
+
+# 사용자 폴더 기준이라 계정 이름을 코드에 적지 않아도 됨
+VIDEO_DIR = Path.home() / "Videos" / "LENS_video" / "STADE REN"
+OUTPUT_DIR = VIDEO_DIR / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 1. YOLOv8 모델 로드(처음 실행 시 자동으로 가벼운 모델인 yolov8n.pt를 다운로드)
 model = YOLO('yolov8n.pt')
 
 # 2. 비디오 입력 및 출력 설정
 # 여기에 분류해놨던 경기 영상중 하나의 경로를 입력한다.
-video_path = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\first\sarr\bulidup\sarr and thauvin.mp4' 
+video_path = str(VIDEO_DIR / "first/sarr/bulidup/sarr and thauvin.mp4")
+output_path = str(OUTPUT_DIR / "sarr and thauvin.mp4")
 cap = cv2.VideoCapture(video_path)
 
 # 영상 저장을 위한 설정 (원본 영상의 크기와 FPS를 그대로 가져옵니다)
@@ -15,7 +22,7 @@ height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 fps = int(cap.get(cv2.CAP_PROP_FPS))
 
 # 결과를 저장할 파일 이름 설정
-output_path = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\output\sarr and thauvin.mp4'
+output_path = str(OUTPUT_DIR / "sarr and thauvin.mp4")
 out = cv2.VideoWriter(output_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (width, height))
 
 print("영상 분석을 시작합니다... (종료하려면 영상 창에서 'q'를 누르세요)")

@@ -2,9 +2,15 @@ import cv2
 import numpy as np
 from collections import defaultdict
 from ultralytics import YOLO
+from pathlib import Path
 
-video_path = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\first\thauvin\move\thauvin_movement_4.mp4'
-output_path = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\output\player\thauvin_movement_4.mp4'
+# 사용자 폴더 기준이라 계정 이름을 코드에 적지 않아도 됨
+VIDEO_DIR = Path.home() / "Videos" / "LENS_video" / "STADE REN"
+OUTPUT_DIR = VIDEO_DIR / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+video_path = str(VIDEO_DIR / "first/thauvin/move/thauvin_movement_4.mp4")
+output_path = str(OUTPUT_DIR / "player/thauvin_movement_4.mp4")
 
 # 핵심 : 추적할 선수의 ID 번호
 # (처음엔 아무 번호나 넣고 영상을 돌려본 뒤, 타겟 선수의 머리 위 번호를 확인하고 TARGET_ID를 변경)

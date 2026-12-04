@@ -2,6 +2,12 @@ import cv2
 import numpy as np
 import os
 from ultralytics import YOLO
+from pathlib import Path
+
+# 사용자 폴더 기준이라 계정 이름을 코드에 적지 않아도 됨
+VIDEO_DIR = Path.home() / "Videos" / "LENS_video" / "STADE REN"
+OUTPUT_DIR = VIDEO_DIR / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 프로그램 시작 및 사용자 입력(CLI)
 

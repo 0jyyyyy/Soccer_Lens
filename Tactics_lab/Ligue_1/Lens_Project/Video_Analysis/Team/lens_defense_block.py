@@ -2,13 +2,19 @@ import cv2
 import numpy as np
 import os
 from ultralytics import YOLO
+from pathlib import Path
+
+# 사용자 폴더 기준이라 계정 이름을 코드에 적지 않아도 됨
+VIDEO_DIR = Path.home() / "Videos" / "LENS_video" / "STADE REN"
+OUTPUT_DIR = VIDEO_DIR / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 1. 모델 로드
 model = YOLO('yolov8s.pt')
 
 # 2. 영상 설정(수비 영상 경로로 수정)
-video_path = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\second\defense\defense_block.mp4'
-output_path = r'C:\Users\ojy05\Videos\LENS_video\STADE REN\output\defense_block.mp4'
+video_path = str(VIDEO_DIR / "second/defense/defense_block.mp4")
+output_path = str(OUTPUT_DIR / "defense_block.mp4")
 
 # output_path 가 없을 경우, 자동으로 폴더 생성
 output_folder = os.path.dirname(output_path)
